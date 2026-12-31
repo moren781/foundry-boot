@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html th:lang="${adminLocaleTag}" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="include :: header('用户注册', false)"></head>
+<body>
+<div id="app"></div>
+<div th:replace="include :: footer(true)"></div>
+<script th:inline="javascript">
+    Foundry.mount('register', {
+        captchaEnabled: /*[[${captchaEnabled}]]*/ false, captchaType: /*[[${captchaType}]]*/ 'math',
+        captchaUrl: /*[[${captchaUrl}]]*/ '',
+        loginBrand: /*[[${loginBrand}]]*/ 'Foundry Boot'
+    });
+</script>
+</body>
+</html>

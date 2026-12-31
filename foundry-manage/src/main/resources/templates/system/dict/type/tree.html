@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html th:lang="${adminLocaleTag}" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="include :: header('字典树', false)"></head>
+<body>
+<div id="app"></div>
+<div th:replace="include :: footer(false)"></div>
+<script th:inline="javascript">
+    Foundry.mount('tree/view', {
+        treeConfig: { title: '字典树', url: '/manage/system/dict/treeData', method: 'GET', idField: 'id', labelField: 'label', parentField: 'parentId' }
+    });
+</script>
+</body>
+</html>

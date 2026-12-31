@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html th:lang="${adminLocaleTag}" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="include :: header('首页', false)"></head>
+<body>
+<div id="app"></div>
+<div th:replace="include :: footer(false)"></div>
+<script th:inline="javascript">
+    Foundry.mount('index-topnav', {
+        menus: /*[[${menus}]]*/ [], brand: 'Foundry Boot', title: 'Foundry Boot 管理系统'
+    });
+</script>
+</body>
+</html>

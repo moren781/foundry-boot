@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html th:lang="${adminLocaleTag}" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="include :: header('菜单树', false)"></head>
+<body>
+<div id="app"></div>
+<div th:replace="include :: footer(false)"></div>
+<script th:inline="javascript">
+    Foundry.mount('tree/view', {
+        treeConfig: { title: '菜单树', url: '/manage/system/menu/menuTreeData', method: 'GET', idField: 'id', labelField: 'name', parentField: 'parentId' }
+    });
+</script>
+</body>
+</html>

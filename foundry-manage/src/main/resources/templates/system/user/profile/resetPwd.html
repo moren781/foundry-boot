@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html th:lang="${adminLocaleTag}" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="include :: header('修改密码', false)"></head>
+<body>
+<div id="app"></div>
+<div th:replace="include :: footer(false)"></div>
+<script th:inline="javascript">
+    Foundry.mount('system/user/profile/resetPwd', {
+        user: /*[[${user}]]*/ {}
+    });
+</script>
+</body>
+</html>

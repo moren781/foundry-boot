@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html th:lang="${adminLocaleTag}" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="include :: header('系统登录', true)"></head>
+<body>
+<div id="app"></div>
+<div th:replace="include :: footer(true)"></div>
+<script th:inline="javascript">
+    Foundry.mount('login', {
+        captchaEnabled: /*[[${captchaEnabled}]]*/ false, captchaType: /*[[${captchaType}]]*/ 'math',
+        captchaUrl: /*[[${captchaUrl}]]*/ '',
+        isRemembered: /*[[${isRemembered}]]*/ true,
+        isAllowRegister: /*[[${isAllowRegister}]]*/ false, loginBrand: /*[[${loginBrand}]]*/ 'Foundry Boot',
+        loginSlogan: /*[[${loginSlogan}]]*/ '', loginWelcome: /*[[${loginWelcome}]]*/ '欢迎使用',
+        loginCapabilities: /*[[${loginCapabilities}]]*/ [], loginFormTitle: /*[[${loginFormTitle}]]*/ '登录',
+        loginUsername: /*[[${loginUsername}]]*/ '用户名',
+        loginPassword: /*[[${loginPassword}]]*/ '密码',
+        loginCaptcha: /*[[${loginCaptcha}]]*/ '验证码',
+        loginRemember: /*[[${loginRemember}]]*/ '记住我',
+        loginButton: /*[[${loginButton}]]*/ '登录'
+    });
+</script>
+</body>
+</html>

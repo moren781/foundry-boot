@@ -1,0 +1,55 @@
+# 数据源配置
+spring:
+    datasource:
+        type: com.alibaba.druid.pool.DruidDataSource
+        driverClassName: com.mysql.cj.jdbc.Driver
+        druid:
+            # 主库数据源
+            master:
+                url: ${DB_URL:jdbc:mysql://localhost:3306/foundry-boot?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8}
+                username: ${DB_USER:root}
+                password: ${DB_PASSWORD:123456}
+            # 初始连接数（默认 1 减少启动建连耗时；高并发可设 DRUID_INITIAL_SIZE）
+            initialSize: ${DRUID_INITIAL_SIZE:1}
+            # 最小连接池数量
+            minIdle: ${DRUID_MIN_IDLE:5}
+            # 最大连接池数量（1000 QPS 场景需覆盖并发查询 + 访问统计异步写入）
+            maxActive: 100
+            # 配置获取连接等待超时的时间
+            maxWait: 60000
+            # 配置连接超时时间
+            connectTimeout: 30000
+            # 配置网络超时时间
+            socketTimeout: 60000
+            # 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
+            timeBetweenEvictionRunsMillis: 60000
+            # 配置一个连接在池中最小生存的时间，单位是毫秒
+            minEvictableIdleTimeMillis: 300000
+            # 配置一个连接在池中最大生存的时间，单位是毫秒
+            maxEvictableIdleTimeMillis: 900000
+            # 配置检测连接是否有效
+            validationQuery: SELECT 1 FROM DUAL
+            testWhileIdle: true
+            testOnBorrow: false
+            testOnReturn: false
+            webStatFilter: 
+                enabled: true
+            statViewServlet:
+                # 监控台默认仅本机可访问；生产环境请设置 DRUID_ALLOW 并修改 DRUID_PASSWORD
+                enabled: ${DRUID_STAT_VIEW_ENABLED:true}
+                # 设置白名单，不填则允许所有访问
+                allow: ${DRUID_ALLOW:127.0.0.1}
+                url-pattern: /druid/*
+                # 监控台独立登录账号；默认 druid / 123456，可在yml或环境变量 DRUID_USERNAME/DRUID_PASSWORD 修改
+                login-username: ${DRUID_USERNAME:druid}
+                login-password: ${DRUID_PASSWORD:123456}
+            filter:
+                stat:
+                    enabled: true
+                    # 慢SQL记录
+                    log-slow-sql: true
+                    slow-sql-millis: 1000
+                    merge-sql: true
+                wall:
+                    config:
+                        multi-statement-allow: false

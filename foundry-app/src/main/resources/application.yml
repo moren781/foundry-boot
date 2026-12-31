@@ -1,0 +1,210 @@
+# 项目相关配置
+foundry:
+  # 名称
+  name: Foundry Boot
+  # 版本
+  version: 1.0.0
+  # 版权年份
+  copyrightYear: 2026
+  # 文件路径 示例（ Windows配置D:/foundry/uploadPath，Linux配置 /home/foundry/uploadPath）
+  profile: ${FOUNDRY_UPLOAD_PATH:./uploadPath}
+  # 获取ip地址开关
+  addressEnabled: false
+  # 部署模式：single=单机（默认，无需 Redis）；cluster=多实例（需 Redis 共享会话与缓存）
+  cluster:
+    mode: ${FOUNDRY_CLUSTER_MODE:single}
+  # 安全配置（Spring Security + Session）
+  security:
+    # HTTPS 环境可开启 HSTS（前置代理终止 TLS 时开启）
+    hsts-enabled: ${FOUNDRY_HSTS_ENABLED:false}
+    # 登录地址
+    login-url: /manage/login
+    # 权限认证失败地址
+    unauthorized-url: /manage/unauth
+    # 首页地址
+    index-url: /manage/index
+    # 验证码开关
+    captcha-enabled: ${FOUNDRY_CAPTCHA_ENABLED:true}
+    # 验证码类型 math 数字计算 char 字符验证
+    captcha-type: math
+    # 是否开启记住我
+    remember-me-enabled: true
+    # 记住我密钥（生产务必设置固定值；为空时每次启动随机生成，重启后旧 Cookie 失效）
+    remember-me-key: ${FOUNDRY_REMEMBER_ME_KEY:}
+    # 记住我有效期（天）
+    remember-me-validity-days: 30
+    # 同一用户最大会话数（-1 不限制；设为 1 即单设备登录，后登录会踢出前者）
+    max-session: ${FOUNDRY_MAX_SESSION:-1}
+    # 未知异常是否向客户端暴露详情（默认 false，堆栈仅写日志）
+    expose-exception-detail: false
+    # 生产环境设为 true：未配置固定 RememberMe 密钥时启动失败（fail-fast）
+    require-remember-me-key: ${FOUNDRY_REQUIRE_REMEMBER_ME_KEY:false}
+    # 单 IP 10 分钟内最大登录尝试次数（单机内存限流，防暴力破解）
+    login-max-attempts-per-ip: ${FOUNDRY_LOGIN_MAX_ATTEMPTS:30}
+  # 多语言配置（新增语言：在此追加一项 + 补充 i18n/messages_xx.properties）
+  i18n:
+    # 默认语言（中文）
+    default-lang: zh
+    # 服务器区域默认语言（可选）：为空时读取操作系统/JVM 默认 Locale（美国服务器通常 en，中国服务器通常 zh）
+    # server-default-lang: zh
+    # 国家/地区请求头到语言的映射（可选覆盖；内置 CN/HK/MO/TW→zh，US/GB/AU/CA/NZ/IE/ZA→en）
+    # region-languages:
+    #   US: en
+    # 支持的语言列表
+    locales:
+      - code: zh
+        tag: zh-CN
+        label: 简体中文
+      - code: en
+        tag: en-US
+        label: English
+      # 日语示例（需要时取消注释并补充 messages_ja.properties）：
+      # - code: ja
+      #   tag: ja-JP
+      #   label: 日本語
+
+# 开发环境配置
+server:
+  # 服务器的HTTP端口，默认为80
+  port: ${SERVER_PORT:8080}
+  servlet:
+    # 应用的访问路径
+    context-path: /
+    session:
+      # 会话超时时间（30 分钟）
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+  tomcat:
+    # tomcat的URI编码
+    uri-encoding: UTF-8
+    # 最大连接数：同时保持的 socket 连接上限（默认 10000），1000 QPS 下充裕
+    max-connections: 10000
+    # 连接数达到上限后的排队长度（默认 100）
+    accept-count: 1000
+    threads:
+      # 最大工作线程数：虚拟线程模式下平台线程不再是瓶颈，此值作为兜底参考
+      max: 400
+      # Tomcat启动初始化的线程数，默认值10
+      min-spare: 10
+  # 开启 gzip 压缩，静态资源 JS/CSS 体积可下降 70%+
+  compression:
+    enabled: ${SERVER_COMPRESSION_ENABLED:true}
+    mime-types: text/html,text/css,text/javascript,application/javascript,application/json,application/xml,text/plain,image/svg+xml
+    min-response-size: 1024
+
+# Actuator 健康检查（供容器编排探活）
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: never
+
+# 日志配置
+logging:
+  level:
+    com.foundry: info
+    org.springframework: warn
+    # 使用自定义 AuthenticationProvider + RememberMe UserDetailsService，属预期配置
+    org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer: error
+
+# 用户配置
+user:
+  password:
+    # 密码错误{maxRetryCount}次锁定10分钟
+    maxRetryCount: 5
+
+# Spring配置
+spring:
+  # JDK 25 虚拟线程：轻量级线程替代平台线程，降低内存占用、提升并发吞吐
+  threads:
+    virtual:
+      enabled: true
+  # 静态资源长缓存：include.html 中所有静态资源均带 ?v= 版本号，发布新版本时同步更新版本号即可
+  web:
+    resources:
+      cache:
+        period: ${STATIC_CACHE_SECONDS:31536000}
+        cachecontrol:
+          max-age: ${STATIC_CACHE_SECONDS:31536000}
+          public: true
+  # 模板引擎
+  thymeleaf:
+    mode: HTML
+    encoding: utf-8
+    # 模板缓存：生产默认开启，开发环境可设置 THYMELEAF_CACHE=false
+    cache: ${THYMELEAF_CACHE:true}
+  # 资源信息
+  messages:
+    # 国际化资源文件路径（位于 foundry-core/src/main/resources/i18n/）
+    basename: i18n/messages
+    encoding: UTF-8
+    # 未匹配当前语言时回退到默认资源文件（中文消息），不跟随操作系统语言
+    fallback-to-system-locale: false
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:druid}
+  # 单实例模式排除 Redis 自动配置（默认启动无需 Redis）；cluster profile 会重新启用
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration
+      - org.springframework.boot.data.redis.autoconfigure.DataRedisReactiveAutoConfiguration
+      - org.springframework.boot.data.redis.autoconfigure.health.DataRedisHealthContributorAutoConfiguration
+      - org.springframework.boot.data.redis.autoconfigure.health.DataRedisReactiveHealthContributorAutoConfiguration
+      - org.springframework.boot.session.data.redis.autoconfigure.SessionDataRedisAutoConfiguration
+  # Flyway 数据库版本迁移
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+  # 文件上传
+  servlet:
+    multipart:
+      # 单个文件大小
+      max-file-size: 10MB
+      # 设置总上传的文件大小
+      max-request-size: 20MB
+
+# MyBatis
+mybatis:
+  # 搜索指定包别名
+  typeAliasesPackage: com.foundry.**.domain
+  # 配置mapper的扫描，找到所有的mapper.xml映射文件
+  mapperLocations: classpath*:mapper/**/*Mapper.xml
+  # 加载全局的配置文件
+  configLocation: classpath:mybatis/mybatis-config.xml
+
+# PageHelper分页插件
+pagehelper:
+  helperDialect: mysql
+  supportMethodsArguments: true
+  params: count=countSql
+
+# 防止XSS攻击（后台写入接口）
+xss:
+  # 过滤开关
+  enabled: true
+  # 排除链接（多个用逗号分隔）：文件上传与登录/注册接口不清洗表单参数
+  excludes: /manage/common/upload,/manage/login,/manage/register
+  # 匹配链接：与后台真实访问路径一致
+  urlPatterns: /manage/*
+
+# 防止 CSRF 攻击（基于 Session 令牌校验；前端 POST 自动携带 X-CSRF-Token，登录/注册接口除外）
+csrf:
+  # 过滤开关（默认开启）
+  enabled: true
+  # 白名单（多个用逗号分隔）
+  whites: /druid

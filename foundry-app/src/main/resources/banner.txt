@@ -1,0 +1,9 @@
+Application Version: ${foundry.version}
+Spring Boot Version: ${spring-boot.version}
+  ______                __   _
+ / ____/___  ____ ___  / /__(_)___  ____ _
+/ /_  / __ \/ __ `__ \/ //_/ / __ \/ __ `/
+/ __/ / /_/ / / / / / / ,< / / / / / /_/ /
+/_/   \____/_/ /_/ /_/_/|_/_/_/ /_/\__, /
+                                  /____/
+         Foundry Boot Admin Scaffold

@@ -1,0 +1,48 @@
+<!-- 通用头部：light=true 时仅加载 Vue 与 foundry.css（登录/注册页极速首屏） -->
+<head th:fragment="header(title, light)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="renderer" content="webkit">
+    <meta th:content="${csrfToken}" name="csrf-token"/>
+    <title th:text="'Foundry Boot管理系统 - ' + ${title}">Foundry Boot管理系统</title>
+    <link th:href="@{/favicon.ico}" rel="shortcut icon"/>
+    <th:block th:unless="${light}">
+        <link th:href="@{/vendor/element-plus/index.css(v=20261231)}" rel="stylesheet"/>
+        <link th:href="@{/vendor/element-plus/dark.css(v=20261231)}" rel="stylesheet"/>
+    </th:block>
+    <link th:href="@{/vue/foundry.css(v=20261231)}" rel="stylesheet"/>
+    <link th:if="${captchaUrl}" rel="preload" as="image" th:href="${captchaUrl}"/>
+    <link rel="preload" as="script" th:href="@{/vendor/vue.global.prod.js(v=20261231)}"/>
+    <link th:unless="${light}" rel="preload" as="script" th:href="@{/vendor/element-plus/index.full.min.js(v=20261231)}"/>
+</head>
+
+<!-- 通用脚本：Vue 3 + Element Plus + 服务端上下文 -->
+<div th:fragment="footer(light)">
+    <script th:inline="javascript">
+        window.__FOUNDRY_CTX__ = {
+            csrfToken: /*[[${csrfToken}]]*/ '',
+            lang: /*[[${vueLang}]]*/ 'zh',
+            loginName: /*[[${vueLoginName}]]*/ '',
+            isAdmin: /*[[${vueIsAdmin}]]*/ false,
+            permissions: /*[[${vuePermissions}]]*/ [],
+            roles: /*[[${vueRoles}]]*/ []
+        };
+        window.__ADMIN_LANG__ = /*[[${vueLang}]]*/ 'zh';
+    </script>
+    <script th:src="@{/vendor/vue.global.prod.js(v=20261231)}"></script>
+    <th:block th:if="${light}">
+        <script th:src="@{/vue/i18n-dict.js(v=20261231)}"></script>
+        <script th:src="@{/vue/foundry-core.js(v=20261231)}"></script>
+        <script th:src="@{/vue/pages/auth.js(v=20261231)}"></script>
+    </th:block>
+    <th:block th:unless="${light}">
+        <script th:src="@{/vendor/element-plus/index.full.min.js(v=20261231)}"></script>
+        <script th:src="@{/vue/i18n-dict.js(v=20261231)}"></script>
+        <script th:src="@{/vue/foundry-core.js(v=20261231)}"></script>
+        <script th:src="@{/vue/pages/treeCrud.js(v=20261231)}"></script>
+        <script th:src="@{/vue/pages/configs.js(v=20261231)}"></script>
+        <script th:src="@{/vue/pages/modals.js(v=20261231)}"></script>
+        <script th:src="@{/vue/pages/shell.js(v=20261231)}"></script>
+        <script th:src="@{/vue/pages/extra.js(v=20261231)}"></script>
+    </th:block>
+</div>

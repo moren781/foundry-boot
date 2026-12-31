@@ -1,0 +1,59 @@
+The MIT License (MIT)
+
+Copyright (c) 2026 moren781
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+补充说明（ADDENDUM）
+
+本说明仅用于阐述项目归属与使用指引，不构成对上方 MIT 许可条款的修改、限制或
+替代；如本说明与上方 MIT 许可正文存在冲突，以 MIT 许可正文为准。
+
+1. 版权与项目
+   项目名称：foundry-boot（Foundry Boot，多语言管理后台脚手架）
+   版权所有：Copyright (c) 2026 moren781
+   项目主页：https://github.com/moren781/foundry-boot
+
+2. 授权范围
+   依据 MIT 许可，任何人均可免费获取本软件及其文档，进行使用、复制、修改、合并、
+   发布、分发、再授权及商业销售（包括闭源商业产品），无需支付许可费用。
+
+3. 分发义务
+   在分发本软件或其实质性部分（含修改后的衍生版本）时，须在副本或显著位置保留
+   上述版权声明与 MIT 许可正文；建议在分发包中同时保留 LICENSE 与 NOTICE 文件。
+
+4. 免责声明
+   本软件按「现状」提供，不附带任何明示或暗示的担保（包括适销性、特定用途适用性
+   及不侵权保证）；作者或版权持有人不对任何索赔、损害或其他责任承担责任。
+
+5. 第三方组件
+   本项目依赖的第三方库（如 Spring Boot、Spring Security、MyBatis、Druid、jQuery、
+   Bootstrap 等）各自遵循其原始许可，不受本项目 MIT 许可覆盖。详见 NOTICE 文件及
+   各依赖随附的许可文本。
+
+6. 贡献许可
+   向本项目提交的源码、文档、Issue 与 Pull Request，默认视为以相同的 MIT 许可授权
+   给项目及公众，除非贡献者另行书面声明。
+
+7. 商标与名称
+   MIT 许可不授予使用项目名称、标识或作者姓名进行背书、宣传或衍生命名的权利。
+
+8. 项目来源
+   foundry-boot 基于原 foundry 后台体系演进改造，当前采用 Spring Security 7 与
+   Vue 3 + Element Plus。

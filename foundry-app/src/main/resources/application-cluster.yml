@@ -1,0 +1,16 @@
+# 多实例部署配置（启动时激活 cluster profile 并设置 FOUNDRY_CLUSTER_MODE=cluster）
+# 示例：java -jar foundry-app.jar --spring.profiles.active=druid,cluster --foundry.cluster.mode=cluster
+spring:
+  autoconfigure:
+    exclude: []
+  session:
+    data:
+      redis:
+        namespace: foundry:session
+        repository-type: indexed
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html th:lang="${adminLocaleTag}" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="include :: header('部门管理 - 修改', false)"></head>
+<body>
+<div id="app"></div>
+<div th:replace="include :: footer(false)"></div>
+<script th:inline="javascript">
+    Foundry.mount('system/dept', {
+        intent: 'edit', targetId: Foundry.pathId()
+    });
+</script>
+</body>
+</html>

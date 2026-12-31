@@ -1,0 +1,57 @@
+# ===== 构建产物（禁止提交） =====
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# ===== 编译/缓存中间文件 =====
+*.lst
+*.log
+*.cache
+*.tmp
+*.temp
+*.swp
+*.bak
+*.orig
+*.rej
+*.pyc
+__pycache__/
+
+# ===== IDE 工具文件 =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.vscode/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 允许提交：源码、文档、SQL、脚本、资源文件 =====
+# 说明：Java/HTML/JS/CSS/XML/ properties/ SQL / MD 等源码与文档均不在忽略范围内
+
+# 环境变量与密钥（只提交 .env.example）
+.env
+.env.local
+
+# 运行时上传与导出文件
+uploadPath/
+
+# 本地工作区辅助数据
+.workbuddy-ai/
+
+# 运行日志
+logs/
+
+# 本地验证临时目录
+.verify-tmp/

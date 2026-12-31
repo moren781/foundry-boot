@@ -1,0 +1,65 @@
+# Foundry 管理平台 - 一键部署
+# 用法：
+#   1) cp .env.example .env  并修改密码
+#   2) 先构建 JAR: mvn clean package -DskipTests
+#   3) docker compose up -d
+# 首次启动会自动导入 sql/ 下的建表和基础数据脚本。
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: foundry-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-change-me-please}
+      MYSQL_DATABASE: ${DB_NAME:-foundry-boot}
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_general_ci
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD:-change-me-please}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: foundry-redis
+    restart: unless-stopped
+    profiles: [cluster]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: foundry-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    environment:
+      SERVER_PORT: 8080
+      FOUNDRY_UPLOAD_PATH: /app/upload
+      DB_URL: ${DB_URL:-jdbc:mysql://mysql:3306/foundry-boot?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true}
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-change-me-please}
+      DRUID_USERNAME: ${DRUID_USERNAME:-druid}
+      DRUID_PASSWORD: ${DRUID_PASSWORD:-123456}
+      FOUNDRY_CLUSTER_MODE: ${FOUNDRY_CLUSTER_MODE:-single}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-druid}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    volumes:
+      - upload-data:/app/upload
+
+volumes:
+  mysql-data:
+  upload-data:
+  redis-data:

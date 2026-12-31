@@ -1,0 +1,61 @@
+foundry-boot
+Copyright (c) 2026 moren781
+
+================================================================================
+项目信息
+================================================================================
+项目名称：foundry-boot（多语言管理后台脚手架）
+项目主页：https://github.com/moren781/foundry-boot
+开源许可：The MIT License (MIT)，完整条款见根目录 LICENSE
+运行环境：JDK 25 / Spring Boot 4.2.1 / Spring Security 7.2.1 / Vue 3.5.48 + Element Plus 2.14.10
+
+================================================================================
+项目来源
+================================================================================
+本项目由原 foundry 后台体系演进改造而来，仅保留后台管理脚手架，当前采用
+Spring Security 7.2.1 + Session 与 Vue 3 + Element Plus。
+
+上述说明仅用于标注项目来源与技术演进关系，不构成对 LICENSE 中 MIT 许可条款的任何
+修改或限制。
+
+================================================================================
+第三方组件声明
+================================================================================
+本项目依赖以下开源组件，它们各自遵循其原始许可，本项目 MIT 许可不覆盖这些组件。
+下表为主要依赖的许可参考，完整清单与许可正文请以各依赖随附文件及上游项目为准。
+
+[后端 / 构建依赖]
+  Spring Boot                    4.2.1        Apache-2.0
+  Spring Framework               7.1.1        Apache-2.0
+  Spring Security                7.2.1        Apache-2.0
+  MyBatis / mybatis-spring-boot  3.5.19 / 4.1.0   Apache-2.0
+  PageHelper                     6.1.1 / 4.1.1    Apache-2.0
+  Druid                          1.2.28       Apache-2.0
+  Jackson                        3.1.9        Apache-2.0
+  Caffeine                       3.3.1        Apache-2.0
+  Thymeleaf                      3.1.7        Apache-2.0
+  Flyway                         (Spring Boot 管理) Apache-2.0
+  Spring Session / Data Redis    (Spring Boot 管理) Apache-2.0
+  Spring Boot Actuator           (Spring Boot 管理) Apache-2.0
+  Fastjson2                      2.0.66       Apache-2.0
+  OSHI                           7.9.1        Apache-2.0
+  Apache Commons IO              2.22.0       Apache-2.0
+  Apache POI                     6.0.1        Apache-2.0
+  MySQL Connector/J              (Spring Boot 管理) GPL-2.0 WITH FOSS-exception
+  logstash-logback-encoder       9.0          Apache-2.0
+  Lombok                         1.18.48      MIT
+  Kaptcha                        2.3.3        见上游随附许可
+
+[前端静态资源]
+  Vue                            3.5.48       MIT（(c) 2018-present Yuxi Evan You）
+  Element Plus                   2.14.10      MIT（(c) 2020-present Element Plus）
+  说明：上述浏览器 UMD 构建本地化存放于 static/vendor/；static/vue/ 下的页面基座、
+  配置与样式，以及 static/foundry/js/admin-i18n.js 均为本项目自有代码，遵循本项目 MIT 许可。
+
+================================================================================
+分发与贡献
+================================================================================
+- 分发本项目或其实质性部分时，请保留根目录 LICENSE 与本 NOTICE 文件。
+- 向本项目提交的代码、文档、Issue 与 Pull Request，默认以 MIT 许可授权给项目
+  及公众，除非贡献者另行书面声明。
+- MIT 许可不授予使用项目名称、Logo、标识或作者姓名进行背书或宣传的权利。
